@@ -1,0 +1,61 @@
+{
+  "name": "hip-language-support",
+  "displayName": "HIP Language Support",
+  "description": "AMD HIP 语言关键字高亮与代码补全支持",
+  "version": "0.2.1",
+  "publisher": "hip-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hip-dev/hip-language-support"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "hip",
+    "amd",
+    "gpu",
+    "dcu",
+    "dtk",
+    "rocm"
+  ],
+  "activationEvents": [
+    "onLanguage:hip"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "hip",
+        "aliases": [
+          "HIP",
+          "hip"
+        ],
+        "extensions": [
+          ".hip"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hip",
+        "scopeName": "source.hip",
+        "path": "./syntaxes/hip-injection.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

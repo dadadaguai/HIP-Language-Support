@@ -1,0 +1,164 @@
+{
+  "scopeName": "source.hip",
+  "patterns": [
+    { "include": "source.cpp" },
+    { "include": "#hip-modifiers" },
+    { "include": "#hip-builtin-vars" },
+    { "include": "#hip-types" },
+    { "include": "#hip-api-functions" },
+    { "include": "#hip-device-functions" },
+    { "include": "#hip-kernel-launch" }
+  ],
+  "repository": {
+    "hip-modifiers": {
+      "patterns": [
+        {
+          "name": "keyword.control.hip",
+          "match": "\\b__(global|device|host|noinline|forceinline|launch_bounds|shared|constant|managed|restrict)__\\b"
+        }
+      ]
+    },
+    "hip-builtin-vars": {
+      "patterns": [
+        {
+          "name": "constant.language.hip",
+          "match": "\\b(threadIdx|blockIdx|blockDim|gridDim|warpSize)\\b"
+        },
+        {
+          "name": "constant.language.hip",
+          "match": "\\bhip(Thread|Block|Grid)(Idx|Dim)_[xyz]\\b"
+        },
+        {
+          "name": "constant.language.hip",
+          "match": "\\bhip(MemcpyHostToDevice|MemcpyDeviceToHost|MemcpyDeviceToDevice|MemcpyHostToHost|MemcpyDefault)\\b"
+        },
+        {
+          "name": "constant.language.hip",
+          "match": "\\bhip(HostAllocPortable|HostAllocWriteCombined|HostAllocMapped)\\b"
+        },
+        {
+          "name": "constant.language.hip",
+          "match": "\\bhip(HostRegisterDefault|HostRegisterPortable|HostRegisterMapped)\\b"
+        },
+        {
+          "name": "constant.language.hip",
+          "match": "\\bhip(Success|ErrorOutOfMemory)\\b"
+        },
+        {
+          "name": "constant.language.hip",
+          "match": "\\b(__HIP_PLATFORM_AMD__|HIP_ARCH_HAS_WARP_VOTE|hasWarpVote|AMD_LOG_LEVEL)\\b"
+        }
+      ]
+    },
+    "hip-types": {
+      "patterns": [
+        {
+          "name": "storage.type.hip",
+          "match": "\\b(longlong|ulong|uchar|ushort|uint|char|short|int|long|float|double)[1-4]\\b"
+        },
+        {
+          "name": "storage.type.hip",
+          "match": "\\b(dim3|uint3)\\b"
+        },
+        {
+          "name": "storage.type.hip",
+          "match": "\\bhip(Error_t|Stream_t|Event_t|DeviceProp_t|MemcpyKind|Graph_t|GraphNode_t|GraphExec_t|KernelNodeParams)\\b"
+        }
+      ]
+    },
+    "hip-api-functions": {
+      "patterns": [
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(GetDeviceCount|GetDevice|SetDevice|GetDeviceProperties|DeviceSynchronize|DeviceGetAttribute|DeviceReset|DeviceCanAccessPeer|DeviceEnablePeerAccess)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(Malloc|Free|HostMalloc|HostFree|Memcpy|MemcpyAsync|MemcpyPeer|Memset|MemGetInfo|MallocManaged|MemAdvise|MemPrefetchAsync|HostRegister|HostUnregister|MemcpyToSymbol|MemcpyFromSymbol|GetSymbolAddress|GetSymbolSize)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(StreamCreate|StreamCreateWithPriority|StreamDestroy|StreamSynchronize|StreamWaitEvent|StreamQuery)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhipExtStreamCreateWithCUMask\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(EventCreate|EventDestroy|EventRecord|EventSynchronize|EventElapsedTime|EventQuery)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(GraphCreate|GraphDestroy|GraphAddKernelNode|GraphAddNode|GraphInstantiate|GraphInstantiateWithParams|GraphLaunch|GraphExecDestroy)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(GetErrorName|GetErrorString|GetLastError|PeekAtLastError)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bdu(DeviceGetHwQueueNum|StreamGetHwQueue|ExtStreamCreateWithCUMask|DeviceFlushCache|KernelGetAql|KernelAqlLaunch|GraphGetNodeByLabel)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bhip(LaunchKernelGGL|LaunchKernel|LaunchKernelExC|LaunchAttributeCooperative)\\b"
+        }
+      ]
+    },
+    "hip-device-functions": {
+      "patterns": [
+        {
+          "name": "support.function.hip",
+          "match": "\\b__syncthreads(_count|_and|_or)?\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\b__threadfence(_block|_system)?\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\b__(all|any|ballot)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\b__shfl(_up|_down|_xor)?\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\batomic(Add|Sub|Exch|Min|Max|Inc|Dec|CAS|And|Or|Xor)(_system)?\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\bmake_(char|uchar|short|ushort|int|uint|long|ulong|longlong|float|double)[1-4]\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\b__(sinf|cosf|sincosf|logf|log2f|expf|powf|fdividef|fmul_rn|fadd_rn)\\b"
+        },
+        {
+          "name": "support.function.hip",
+          "match": "\\b(sinf|cosf|sincosf|log2f|exp10f|fminf|fmaxf|fmodf|fabsf|sqrtf|powf|logf|expf|ceilf|floorf)\\b"
+        }
+      ]
+    },
+    "hip-kernel-launch": {
+      "patterns": [
+        {
+          "name": "keyword.operator.hip",
+          "begin": "<<<",
+          "end": ">>>",
+          "beginCaptures": {
+            "0": { "name": "keyword.operator.hip" }
+          },
+          "endCaptures": {
+            "0": { "name": "keyword.operator.hip" }
+          },
+          "patterns": [
+            { "include": "$self" }
+          ]
+        }
+      ]
+    }
+  }
+}
