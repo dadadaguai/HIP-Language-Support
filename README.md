@@ -84,6 +84,16 @@ npm run watch        # 监听模式
 
 ## 版本历史
 
+### v0.2.2（2026-07-13）
+
+**补全冲突修复**：解决 HIP 关键字淹没用户自定义变量/函数名的问题（[Issue #1](https://github.com/hip-dev/hip-language-support/issues/1)）。
+
+- **根因**：`provideCompletionItems` 每次无条件返回全部 250+ 条 HIP 关键字，未按光标前缀过滤，大量无关项挤占了 VSCode 原生词法补全（`editor.wordBasedSuggestions`）的展示空间
+- **修复**：
+  - 新增前缀匹配过滤：获取光标处单词，仅返回 `startsWith` 匹配的 HIP 关键字
+  - 无匹配时返回空数组 `[]`（而非 `undefined`），确保词法补全正常合并展示
+  - **行为变化**：输入 `myVar` → 不再弹出 250 条 HIP 关键字，VSCode 词法补全正常提示 `myVariable`；输入 `hipM` → HIP 关键字与用户自定义 `hipMyFunction` **同屏共存**
+
 ### v0.2.1（2026-07-13）
 
 **语法高亮机制升级**：从注入式改为包含式，修复 C++ 基础关键字无高亮问题。
