@@ -1,6 +1,6 @@
-# HIP Language Support
+# HIP 代码提示与高亮
 
-AMD HIP 语言 VSCode 扩展 —— 为 `.hip` 文件提供语法高亮与代码补全。
+HIP 语言 VSCode 扩展 —— 为 `.hip` 文件提供语法高亮与代码补全。
 
 ---
 
