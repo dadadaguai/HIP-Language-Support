@@ -244,8 +244,26 @@ const hipCompletions = [
 // ─── Activation ───────────────────────────────────────────────────────
 function activate(context) {
     const provider = vscode.languages.registerCompletionItemProvider({ language: 'hip' }, {
-        provideCompletionItems(_document, _position, _token, _context) {
-            return hipCompletions;
+        provideCompletionItems(document, position, _token, _context) {
+            // 获取光标处的单词范围
+            const wordRange = document.getWordRangeAtPosition(position);
+            if (!wordRange || wordRange.start.isEqual(wordRange.end)) {
+                // 不在任何单词上（行首、空格后等），展示全部
+                return hipCompletions;
+            }
+            const word = document.getText(wordRange);
+            if (word.length === 0) {
+                return hipCompletions;
+            }
+            // 按前缀过滤匹配的 HIP 关键字
+            const filtered = hipCompletions.filter(item => {
+                const label = typeof item.label === 'string'
+                    ? item.label
+                    : item.label.label;
+                return label.startsWith(word);
+            });
+            // 始终返回（空数组也返回），VSCode 会合并词法补全结果
+            return filtered;
         }
     });
     context.subscriptions.push(provider);

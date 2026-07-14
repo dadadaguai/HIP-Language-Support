@@ -2,7 +2,7 @@
   "name": "hip-coding-assist",
   "displayName": "hip-language-support",
   "description": "AMD、DCU的拓展HIP语言关键字高亮与代码补全支持",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "dadadaguai",
   "license": "MIT",
   "icon": "images/icon.png",
