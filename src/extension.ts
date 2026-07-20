@@ -104,19 +104,219 @@ const hipCompletions: vscode.CompletionItem[] = [
     ty('hipGraphExec_t'),
     ty('hipKernelNodeParams'),
 
-    // ── Vector types ─────────────────────────────────────────────────
-    ...[1,2,3,4].flatMap(n => [
-        ty(`char${n}`), ty(`uchar${n}`),
-        ty(`short${n}`), ty(`ushort${n}`),
-        ty(`int${n}`), ty(`uint${n}`),
-        ty(`long${n}`), ty(`ulong${n}`),
-        ty(`longlong${n}`),
-        ty(`float${n}`), ty(`double${n}`),
-    ]),
+    // ── C++ Standard Types ──────────────────────────────────────────
+    ty('int',           '基本整数类型'),
+    ty('float',         '单精度浮点类型'),
+    ty('double',        '双精度浮点类型'),
+    ty('char',          '字符类型'),
+    ty('bool',          '布尔类型'),
+    ty('void',          '空类型'),
+    ty('long',          '长整数类型'),
+    ty('short',         '短整数类型'),
+    ty('unsigned int',  '无符号整数'),
+    ty('unsigned long', '无符号长整数'),
+    ty('unsigned char', '无符号字符'),
+    ty('unsigned short','无符号短整数'),
+    ty('long long',     '长长整数类型'),
+    ty('unsigned long long','无符号长长整数'),
+    ty('long double',   '长双精度浮点'),
+    ty('size_t',        '无符号尺寸类型'),
+    ty('ssize_t',       '有符号尺寸类型'),
+    ty('ptrdiff_t',     '指针差值类型'),
+    ty('intptr_t',      '指针宽度整数'),
+    ty('uintptr_t',     '无符号指针宽度整数'),
+    ty('int8_t',        '8位有符号整数'),
+    ty('int16_t',       '16位有符号整数'),
+    ty('int32_t',       '32位有符号整数'),
+    ty('int64_t',       '64位有符号整数'),
+    ty('uint8_t',       '8位无符号整数'),
+    ty('uint16_t',      '16位无符号整数'),
+    ty('uint32_t',      '32位无符号整数'),
+    ty('uint64_t',      '64位无符号整数'),
+    ty('wchar_t',       '宽字符类型'),
+    ty('char16_t',      '16位 Unicode 字符'),
+    ty('char32_t',      '32位 Unicode 字符'),
 
-    // ── Vector constructors ──────────────────────────────────────────
-    ...['char','uchar','short','ushort','int','uint','long','ulong','longlong','float','double']
-        .flatMap(t => [1,2,3,4].map(n => fn(`make_${t}${n}`, `构造 ${t}${n} 向量`))),
+    // ── C++ Keywords ─────────────────────────────────────────────────
+    kw('auto',          '自动类型推导'),
+    kw('const',         '常量限定'),
+    kw('static',        '静态存储/链接'),
+    kw('extern',        '外部链接声明'),
+    kw('volatile',      '易变限定（禁止优化）'),
+    kw('mutable',       '可变限定（const对象中可修改）'),
+    kw('inline',        '内联函数建议'),
+    kw('virtual',       '虚函数'),
+    kw('override',      '覆盖虚函数'),
+    kw('final',         '禁止继承/覆盖'),
+    kw('explicit',      '禁止隐式转换'),
+    kw('friend',        '友元声明'),
+    kw('typedef',       '类型别名'),
+    kw('using',         'using 声明/别名'),
+    kw('namespace',     '命名空间'),
+    kw('class',         '类'),
+    kw('struct',        '结构体'),
+    kw('enum',          '枚举'),
+    kw('union',         '联合体'),
+    kw('public',        '公有访问'),
+    kw('private',       '私有访问'),
+    kw('protected',     '保护访问'),
+    kw('if',            '条件分支'),
+    kw('else',          '条件分支（否则）'),
+    kw('for',           '循环'),
+    kw('while',         '当型循环'),
+    kw('do',            ' do-while 循环'),
+    kw('switch',        '多路分支'),
+    kw('case',          '分支标签'),
+    kw('default',       '默认分支'),
+    kw('break',         '跳出循环/switch'),
+    kw('continue',      '继续下一次循环'),
+    kw('return',        '返回值'),
+    kw('goto',          '跳转'),
+    kw('try',           '异常捕获块'),
+    kw('catch',         '异常处理块'),
+    kw('throw',         '抛出异常'),
+    kw('new',           '动态分配'),
+    kw('delete',        '动态释放'),
+    kw('sizeof',        '取类型/对象大小'),
+    kw('typename',      '模板中的类型名'),
+    kw('template',      '模板'),
+    kw('constexpr',     '编译期常量/函数'),
+    kw('consteval',     '立即求值函数'),
+    kw('constinit',     '编译期初始化'),
+    kw('noexcept',      '不抛异常声明'),
+    kw('static_cast',   '静态类型转换'),
+    kw('dynamic_cast',  '动态类型转换'),
+    kw('const_cast',    '去 const 转换'),
+    kw('reinterpret_cast','底层重新解释转换'),
+    kw('nullptr',       '空指针'),
+    kw('true',          '布尔真'),
+    kw('false',         '布尔假'),
+    kw('this',          '当前对象指针'),
+    kw('operator',      '运算符重载'),
+    kw('static_assert', '编译期断言'),
+    kw('alignof',       '对齐要求'),
+    kw('decltype',      '类型推导'),
+    kw('if constexpr',  '编译期条件分支'),
+    kw('concept',       'C++20 概念'),
+    kw('requires',      'C++20 约束'),
+    kw('co_await',      '协程挂起'),
+    kw('co_return',     '协程返回'),
+    kw('co_yield',      '协程产出'),
+
+    // ── C++ Standard Library ─────────────────────────────────────────
+    // I/O
+    cnst('std::cin',    '标准输入流'),
+    cnst('std::cout',   '标准输出流'),
+    cnst('std::cerr',   '标准错误流（无缓冲）'),
+    cnst('std::clog',   '标准错误流（有缓冲）'),
+    cnst('std::endl',   '换行并刷新'),
+    fn('std::getline',  '读取一行'),
+    // String
+    ty('std::string',   '字符串类'),
+    fn('std::to_string','数值转字符串'),
+    fn('std::stoi',     '字符串转 int'),
+    fn('std::stol',     '字符串转 long'),
+    fn('std::stod',     '字符串转 double'),
+    fn('std::stof',     '字符串转 float'),
+    // Containers
+    ty('std::vector',   '动态数组'),
+    ty('std::array',    '固定大小数组'),
+    ty('std::list',     '双向链表'),
+    ty('std::map',      '有序关联容器'),
+    ty('std::unordered_map','哈希关联容器'),
+    ty('std::set',      '有序集合'),
+    ty('std::unordered_set','哈希集合'),
+    ty('std::pair',     '键值对'),
+    ty('std::tuple',    '元组'),
+    ty('std::queue',    '队列'),
+    ty('std::stack',    '栈'),
+    ty('std::deque',    '双端队列'),
+    // Algorithms
+    fn('std::sort',     '排序'),
+    fn('std::find',     '查找'),
+    fn('std::max',      '取最大值'),
+    fn('std::min',      '取最小值'),
+    fn('std::swap',     '交换两个值'),
+    fn('std::fill',     '填充'),
+    fn('std::copy',     '拷贝'),
+    fn('std::reverse',  '反转'),
+    fn('std::unique',   '去重'),
+    fn('std::count',    '计数'),
+    fn('std::accumulate','累加'),
+    fn('std::transform','变换'),
+    fn('std::for_each', '遍历'),
+    fn('std::lower_bound','下界查找'),
+    fn('std::upper_bound','上界查找'),
+    fn('std::binary_search','二分查找'),
+    // Smart pointers
+    ty('std::unique_ptr','独占智能指针'),
+    ty('std::shared_ptr','共享智能指针'),
+    ty('std::weak_ptr', '弱引用智能指针'),
+    fn('std::make_unique','创建 unique_ptr'),
+    fn('std::make_shared','创建 shared_ptr'),
+    // Utility
+    fn('std::move',     '转为右值引用'),
+    fn('std::forward',  '完美转发'),
+    fn('std::abs',      '绝对值'),
+    fn('std::sqrt',     '平方根'),
+    fn('std::pow',      '幂运算'),
+    fn('std::ceil',     '向上取整'),
+    fn('std::floor',    '向下取整'),
+    fn('std::round',    '四舍五入'),
+    fn('std::log',      '自然对数'),
+    fn('std::log2',     '以2为底对数'),
+    fn('std::exp',      '指数函数'),
+    fn('std::sin',      '正弦'),
+    fn('std::cos',      '余弦'),
+    fn('std::printf',   '格式化输出'),
+    fn('std::sprintf',  '格式化到字符串'),
+    fn('std::memcpy',   '内存拷贝'),
+    fn('std::memset',   '内存设置'),
+    fn('std::malloc',   'C风格内存分配'),
+    fn('std::free',     'C风格内存释放'),
+    // Thread
+    ty('std::thread',   '线程'),
+    ty('std::mutex',    '互斥锁'),
+    ty('std::atomic',   '原子类型'),
+    fn('std::this_thread::sleep_for','线程休眠'),
+    // Type traits
+    ty('std::size_t',   '无符号尺寸类型'),
+    ty('std::nullptr_t','空指针类型'),
+    // Common macros
+    cnst('NULL',        '空指针（C风格）'),
+    cnst('INT_MAX',     'int 最大值'),
+    cnst('INT_MIN',     'int 最小值'),
+    cnst('UINT_MAX',    'unsigned int 最大值'),
+    cnst('LONG_MAX',    'long 最大值'),
+    cnst('LONG_MIN',    'long 最小值'),
+    cnst('FLT_MAX',     'float 最大值'),
+    cnst('FLT_MIN',     'float 最小值'),
+    cnst('DBL_MAX',     'double 最大值'),
+    cnst('DBL_MIN',     'double 最小值'),
+    cnst('SIZE_MAX',    'size_t 最大值'),
+
+    // ── Common Snippets ──────────────────────────────────────────────
+    snippet('#include',
+        new vscode.SnippetString('#include <${1:header}>'),
+        '包含头文件'),
+    snippet('main',
+        new vscode.SnippetString('int main(int argc, char* argv[]) {\n\t${0}\n\treturn 0;\n}'),
+        'main 函数'),
+    snippet('for',
+        new vscode.SnippetString('for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n\t${0}\n}'),
+        'for 循环'),
+    snippet('forr',
+        new vscode.SnippetString('for (auto& ${1:item} : ${2:container}) {\n\t${0}\n}'),
+        '范围 for 循环'),
+    snippet('printf',
+        new vscode.SnippetString('printf("${1:%s}\\n", ${2:args});'),
+        'printf 输出'),
+    snippet('cout',
+        new vscode.SnippetString('std::cout << ${1:expr} << std::endl;'),
+        'cout 输出'),
+    snippet('cin',
+        new vscode.SnippetString('std::cin >> ${1:var};'),
+        'cin 输入'),
 
     // ── Device Built-in Functions ────────────────────────────────────
     fn('__syncthreads',         '块内线程同步（栅栏）'),
@@ -244,6 +444,25 @@ const hipCompletions: vscode.CompletionItem[] = [
     fn('duGraphGetNodeByLabel',     '按标签查找图节点'),
 ];
 
+// ─── Sort Helper ─────────────────────────────────────────────────────
+
+function applySort(item: vscode.CompletionItem): vscode.CompletionItem {
+    const label = typeof item.label === 'string'
+        ? item.label
+        : item.label.label;
+    // HIP 专有 API / 关键字排后面（zz 前缀）
+    // C++ 标准类型和关键字排前面（za 前缀）
+    if (label.startsWith('hip') || label.startsWith('du') ||
+        label.startsWith('__') || label.startsWith('atomic') ||
+        label.startsWith('make_') ||
+        ['threadIdx','blockIdx','blockDim','gridDim','warpSize','dim3','uint3'].includes(label)) {
+        item.sortText = 'zz_' + label;
+    } else {
+        item.sortText = 'za_' + label;
+    }
+    return item;
+}
+
 // ─── Activation ───────────────────────────────────────────────────────
 
 export function activate(context: vscode.ExtensionContext) {
@@ -260,15 +479,15 @@ export function activate(context: vscode.ExtensionContext) {
                 const wordRange = document.getWordRangeAtPosition(position);
                 if (!wordRange || wordRange.start.isEqual(wordRange.end)) {
                     // 不在任何单词上（行首、空格后等），展示全部
-                    return hipCompletions;
+                    return hipCompletions.map(item => applySort(item));
                 }
 
                 const word = document.getText(wordRange);
                 if (word.length === 0) {
-                    return hipCompletions;
+                    return hipCompletions.map(item => applySort(item));
                 }
 
-                // 按前缀过滤匹配的 HIP 关键字
+                // 按前缀过滤匹配的补全项
                 const filtered = hipCompletions.filter(item => {
                     const label = typeof item.label === 'string'
                         ? item.label
@@ -276,8 +495,8 @@ export function activate(context: vscode.ExtensionContext) {
                     return label.startsWith(word);
                 });
 
-                // 始终返回（空数组也返回），VSCode 会合并词法补全结果
-                return filtered;
+                // 为所有项设置 sortText，使 HIP 专有项排在用户变量之后
+                return filtered.map(item => applySort(item));
             }
         }
     );
