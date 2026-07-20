@@ -54,10 +54,6 @@
       "patterns": [
         {
           "name": "storage.type.hip",
-          "match": "\\b(longlong|ulong|uchar|ushort|uint|char|short|int|long|float|double)[1-4]\\b"
-        },
-        {
-          "name": "storage.type.hip",
           "match": "\\b(dim3|uint3)\\b"
         },
         {
@@ -127,10 +123,6 @@
         {
           "name": "support.function.hip",
           "match": "\\batomic(Add|Sub|Exch|Min|Max|Inc|Dec|CAS|And|Or|Xor)(_system)?\\b"
-        },
-        {
-          "name": "support.function.hip",
-          "match": "\\bmake_(char|uchar|short|ushort|int|uint|long|ulong|longlong|float|double)[1-4]\\b"
         },
         {
           "name": "support.function.hip",

@@ -7,7 +7,8 @@ HIP 语言 VSCode 扩展 —— 为 `.hip` 文件提供语法高亮与代码补�
 ## 功能
 
 - **语法高亮**：在完整 C++ 语法基础上，独立着色 HIP 特有的修饰符、Runtime API、类型和内置常量
-- **代码补全**：输入时弹出 250+ 关键字列表，支持 6 个带参数占位符的代码片段（Tab 跳转）
+- **代码补全**：360+ 补全项，涵盖 HIP API、C++ 标准类型/关键字/标准库，支持 13 个代码片段（Tab 跳转）
+- **智能排序**：C++ 标准类型和关键字优先展示，HIP 专有 API 排在后方，用户自定义变量自然置顶
 - **零配置**：安装即用，不干扰 C/C++ 官方扩展（Microsoft C/C++、clangd）
 
 ## 安装
@@ -45,6 +46,8 @@ code --install-extension hip-language-support-0.2.1.vsix
 
 ## 代码片段
 
+### HIP 片段
+
 | 触发器 | 展开效果 |
 |---|---|
 | `hipLaunchKernelGGL` | `hipLaunchKernelGGL(kernel, dimGrid, dimBlock, sharedMem, stream, args...)` |
@@ -54,6 +57,18 @@ code --install-extension hip-language-support-0.2.1.vsix
 | `__shfl_down` | `__shfl_down(var, delta, warpSize)` |
 | `__shfl_xor` | `__shfl_xor(var, laneMask, warpSize)` |
 | `__launch_bounds__` | `__launch_bounds__(MAX_THREADS_PER_BLOCK, MIN_WARPS_PER_EXECUTION_UNIT)` |
+
+### C++ 常用片段
+
+| 触发器 | 展开效果 |
+|---|---|
+| `#include` | `#include <header>` |
+| `main` | `int main(int argc, char* argv[]) { ... }` |
+| `for` | `for (int i = 0; i < n; i++) { ... }` |
+| `forr` | `for (auto& item : container) { ... }`（范围 for） |
+| `printf` | `printf("%s\n", args);` |
+| `cout` | `std::cout << expr << std::endl;` |
+| `cin` | `std::cin >> var;` |
 
 选中片段后按 `Tab` 在占位符间跳转。
 
@@ -83,6 +98,17 @@ npm run watch        # 监听模式
 按 `F5` 启动扩展开发宿主，打开 `.hip` 文件验证。
 
 ## 版本历史
+
+### v0.3.0（2026-07-17）
+
+**C++ 兼容性增强与补全排序优化**。
+
+- **新增 C++ 标准类型补全**：`int`、`float`、`double`、`size_t`、`unsigned int`、`int8_t`~`int64_t` 等 30+ 种类型
+- **新增 C++ 关键字补全**：`if`、`for`、`class`、`namespace`、`template`、`const`、`static` 等 60+ 个关键字
+- **新增 C++ 标准库补全**：`std::cin`、`std::cout`、`std::vector`、`std::sort`、`std::string` 等 70+ 个常用函数/容器
+- **新增 C++ 代码片段**：`main`、`for`、`forr`（范围 for）、`cout`、`cin`、`#include`、`printf`
+- **移除向量类型**：删除 `int1`~`int4`、`float1`~`float4` 等非标准向量类型及其构造函数
+- **优化补全排序**：C++ 标准类型/关键字优先展示（`za_` 前缀），HIP 专有 API 排在后方（`zz_` 前缀），用户自定义变量自然置顶
 
 ### v0.2.2（2026-07-13）
 
